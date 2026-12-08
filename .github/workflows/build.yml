@@ -33,7 +33,19 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.buildozer
-          key: buildozer-global-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v2-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+
+      - name: Install Android SDK Build-Tools
+        run: |
+          mkdir -p ~/.buildozer/android/platform
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O cmdline-tools.zip
+          unzip -q cmdline-tools.zip -d ~/.buildozer/android/platform/android-sdk
+          rm cmdline-tools.zip
+          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
+          mv ~/.buildozer/android/platform/android-sdk/cmdline-tools/bin ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/
+          mv ~/.buildozer/android/platform/android-sdk/cmdline-tools/lib ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/
+          yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
       - name: Build APK with Buildozer
         run: |
