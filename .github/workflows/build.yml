@@ -16,7 +16,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.10'
 
       - name: Install system dependencies
         run: |
@@ -31,7 +31,7 @@ jobs:
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip setuptools wheel
-          pip install --upgrade buildozer cython
+          pip install buildozer==1.5.0 "cython==0.29.37"
 
       - name: Pre-install Android SDK and Build-Tools 34
         run: |
@@ -46,6 +46,7 @@ jobs:
 
       - name: Build APK with Buildozer
         run: |
+          unset ANDROID_SDK_ROOT ANDROID_HOME ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_NDK_LATEST_HOME
           yes | buildozer -v android debug
 
       - name: Upload APK artifact
