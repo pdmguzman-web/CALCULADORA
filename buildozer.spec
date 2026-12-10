@@ -7,28 +7,29 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 
-# Versiones estables y compatibles entre si
+# Versiones compatibles
 requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow
 
-# Descomenta estas dos lineas SOLO si calcu.png esta junto a main.py
-# presplash.filename = %(source.dir)s/calcu.png
-# icon.filename = %(source.dir)s/calcu.png
+# Icono y pantalla de carga con tu imagen calcu.png
+presplash.filename = %(source.dir)s/calcu.png
+icon.filename = %(source.dir)s/calcu.png
 
 orientation = portrait
 fullscreen = 0
 
-# Configuracion de Android actualizada
-android.api = 33
+# Configuracion de Android fijada a versiones estables
+android.api = 34
 android.minapi = 21
 android.ndk = 25b
+android.build_tools = 34.0.0
 android.accept_sdk_license = True
-android.archs = arm64-v8a, armeabi-v7a
+android.archs = arm64-v8a
 android.allow_backup = True
 android.debug_artifact = apk
 
-# Configuracion de python-for-android
+# Configuracion estable de python-for-android
 p4a.fork = kivy
-p4a.branch = master
+p4a.branch = develop
 
 [buildozer]
 
