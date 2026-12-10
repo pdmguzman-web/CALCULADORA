@@ -1,8 +1,11 @@
+from kivy.utils import platform
 from kivy.config import Config
-Config.set("graphics", "width", "360")
-Config.set("graphics", "height", "740")
-Config.set("graphics", "resizable", False)
 
+if platform not in ("android", "ios"):
+    Config.set("graphics", "width", "360")
+    Config.set("graphics", "height", "740")
+    Config.set("graphics", "resizable", False)
+    
 from kivy.animation import Animation
 from kivy.graphics import Color, Ellipse, RoundedRectangle
 from kivy.metrics import dp
