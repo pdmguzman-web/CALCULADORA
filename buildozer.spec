@@ -27,9 +27,9 @@ android.archs = arm64-v8a
 android.allow_backup = True
 android.debug_artifact = apk
 
-# Configuracion estable de python-for-android
+# Rama estable de python-for-android (evita el bug de libthorvg)
 p4a.fork = kivy
-p4a.branch = develop
+p4a.branch = master
 
 [buildozer]
 
